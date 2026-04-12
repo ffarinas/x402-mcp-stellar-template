@@ -1,33 +1,19 @@
 # x402-mcp-stellar-template
 
-**Turn any HTTP API into a pay-per-call service for AI agents on Stellar.**
+Set up **payments between AI agents and APIs using USDC on Stellar** — in 10 minutes.
 
-No signups, no API keys — the wallet is the identity, the on-chain transaction is the invoice.
+Whether you're a SaaS owner who wants to charge agents per API call, or you're building an agent that needs to pay for services, this toolkit handles both sides: paywall middleware, wallet provisioning, payment signing, and on-chain settlement.
 
-> **Live demo:** [rivalyze.ffarinas.com](https://rivalyze.ffarinas.com) | **Repo:** [github.com/ffarinas/x402-mcp-stellar-template](https://github.com/ffarinas/x402-mcp-stellar-template)
+**What you get out of the box:**
 
----
+- **USDC paywall** — one line of code turns any endpoint into a paid one (Node, Python, or Go)
+- **Wallet provisioning** — interactive CLI generates agent wallets, SEP-10 auth, facilitator keys
+- **MCP server** — AI clients (Claude, Cursor, Codex) discover and pay your API automatically
+- **On-chain settlement** — every payment settles in ~5 seconds on Stellar mainnet via OpenZeppelin
+- **Spending limits** — optional Soroban contract enforces per-agent daily USDC caps on-chain
+- **Live example** — real sentiment analysis API (Apify + OpenAI) charging $0.10 USDC per call
 
-## See it live
-
-Visit **[rivalyze.ffarinas.com](https://rivalyze.ffarinas.com)** to walk through the full x402 payment flow:
-
-1. **Discover** — agent calls `/api/catalog` to learn endpoints, prices, and treasury address
-2. **402 Challenge** — agent calls without paying, gets `HTTP 402` with payment instructions
-3. **Real Analysis** — Apify scrapes ~15 Instagram posts, OpenAI analyzes sentiment (live, ~15s)
-4. **On-chain proof** — see the USDC settlement on Stellar mainnet via Horizon
-
-Treasury: [`GAVHN...75TX5`](https://stellarchain.io/address/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5) |
-Agent: [`GDJP...D5GT`](https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT)
-
----
-
-## What is this?
-
-- **AI agents need APIs** — but traditional auth (API keys, OAuth) doesn't work for autonomous software
-- **x402** is the HTTP 402 Payment Required protocol on Stellar: agents pay USDC per call, no signup needed
-- **This repo** provides middleware, templates, and tooling so any SaaS can accept agent payments
-- Includes a **live example (Rivalyze)**: real sentiment analysis for $0.10 USDC per call
+> **See it working:** [rivalyze.ffarinas.com](https://rivalyze.ffarinas.com) — real USDC, real mainnet, real money moving on every call
 - Everything runs on **Stellar mainnet** with real USDC — not testnet, not mock
 
 ---
