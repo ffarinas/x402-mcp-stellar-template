@@ -14,7 +14,6 @@ Whether you're a SaaS owner who wants to charge agents per API call, or you're b
 - **Live example** — real sentiment analysis API (Apify + OpenAI) charging $0.10 USDC per call
 
 > **See it working:** [rivalyze.ffarinas.com](https://rivalyze.ffarinas.com) — real USDC, real mainnet, real money moving on every call
-- Everything runs on **Stellar mainnet** with real USDC — not testnet, not mock
 
 ---
 
@@ -134,7 +133,7 @@ Every transaction is verifiable on StellarChain:
 | Soroban set_cap event | [`b563aaff...`](https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308) |
 | Soroban try_spend event | [`8ebd6470...`](https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945) |
 
-**Contract:** [`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
+**Contract:** `CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ` ([deploy tx](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0))
 
 ---
 

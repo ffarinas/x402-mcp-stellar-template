@@ -60,7 +60,7 @@ auto-resets. No manual reset or cron job needed.
 - **Operator / deployer**: `GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5` (production x402 treasury)
 - **WASM upload tx**: [`11fe5932...`](https://stellarchain.io/transactions/11fe5932c01b4952e6398df589cd524ec1c31901616bf913c4482ca96fdfa025)
 - **Contract create tx**: [`c953fd69...`](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0)
-- **Explorer**: https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ
+- **Explorer**: https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0
 
 Sample transactions demonstrating it works end-to-end on mainnet:
 

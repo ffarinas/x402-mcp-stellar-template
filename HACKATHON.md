@@ -90,7 +90,7 @@ All transactions are verifiable on stellarchain.io.
 | `try_spend` (0.1 USDC approved, emitted `paid_call` event) | `35683406…` | [explorer](https://stellarchain.io/transactions/35683406626c36f4ecaca5cfd21df14c0fa99a33810a8f2bc381fe0062c5b862) |
 
 **Contract address (mainnet):**
-[`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
+[`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0)
 
 ---
 
