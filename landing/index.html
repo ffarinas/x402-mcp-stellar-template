@@ -202,56 +202,38 @@
     </div>
   </div>
 
-  <!-- Balance bar — loaded live from Horizon -->
-  <div class="balance-bar" id="balance-bar">
-    <div class="balance-item">
-      <span class="balance-label">Treasury:</span>
-      <span class="balance-value good" id="bal-treasury">...</span>
-      <span class="balance-label">USDC</span>
+  <!-- Agent wallet card — always visible, prominent -->
+  <div style="background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:20px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.5px;">Agent wallet (funds the demo)</div>
+        <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+          <span style="font-size:28px; font-weight:700; color:var(--accent);" id="bal-agent">...</span>
+          <span style="color:var(--dim); font-size:14px;">USDC</span>
+          <span style="color:var(--dim); font-size:12px;">|</span>
+          <span style="font-size:12px; color:var(--dim);">Treasury: <strong style="color:var(--good);" id="bal-treasury">...</strong> USDC</span>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--warn); font-weight:600;">-0.10 USDC per call</div>
     </div>
-    <div class="balance-item separator"><span class="balance-label">|</span></div>
-    <div class="balance-item">
-      <span class="balance-label">Agent:</span>
-      <span class="balance-value accent" id="bal-agent">...</span>
-      <span class="balance-label">USDC</span>
-    </div>
-    <div class="balance-item separator"><span class="balance-label">|</span></div>
-    <div class="balance-item">
-      <span class="balance-label">Cost per call:</span>
-      <span class="balance-value warn">$0.10</span>
-    </div>
-    <div class="balance-item separator"><span class="balance-label">|</span></div>
-    <div class="balance-item">
-      <span class="balance-label">Network:</span>
-      <span class="balance-value accent">Mainnet</span>
+    <div style="margin-top:10px; background:#060a14; border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:11px; color:var(--dim); white-space:nowrap;">Send USDC to fund:</span>
+      <code id="agent-addr-copy" style="font-size:11px; color:var(--accent); word-break:break-all; flex:1; cursor:pointer; user-select:all;" onclick="navigator.clipboard.writeText(this.textContent);">GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT</code>
+      <button class="btn btn-sm btn-secondary" style="padding:5px 12px; font-size:11px;" onclick="navigator.clipboard.writeText(document.getElementById('agent-addr-copy').textContent); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1500);">Copy</button>
+      <a href="https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank" style="color:var(--accent); font-size:11px; white-space:nowrap;">StellarChain &#8599;</a>
     </div>
   </div>
 
-  <!-- Agent funding banner — shown when balance < 0.10 -->
-  <div id="fund-banner" style="display:none; background:linear-gradient(135deg,#2a1a10,#1a0d0d); border:1px solid var(--warn); border-radius:10px; padding:16px 20px; margin-bottom:28px;">
-    <div style="font-size:14px; font-weight:700; color:var(--warn); margin-bottom:8px;">Agent needs USDC to run the demo</div>
-    <div style="font-size:13px; color:var(--dim); margin-bottom:10px;">
-      Send USDC on Stellar mainnet to the agent wallet below. The demo costs 0.10 USDC per call.
-    </div>
-    <div style="background:#060a14; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-      <code id="agent-addr-copy" style="font-size:13px; color:var(--accent); word-break:break-all; flex:1; cursor:pointer; user-select:all;" onclick="navigator.clipboard.writeText(this.textContent);">GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT</code>
-      <button class="btn btn-sm btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('agent-addr-copy').textContent); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1500);">Copy</button>
-    </div>
-    <div style="font-size:11px; color:var(--dim); margin-top:8px;">
-      <a href="https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank" style="color:var(--accent);">View agent on StellarChain &#8599;</a>
-    </div>
+  <!-- Low balance warning — shown when balance < 0.10 -->
+  <div id="fund-banner" style="display:none; background:#1a0d0d; border:1px solid var(--bad); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:var(--bad); font-weight:600;">
+    Agent balance too low to run demo. Send at least 0.10 USDC to the address above.
   </div>
 
-  <div class="buttons">
-    <button class="btn btn-primary" onclick="startDemo()">&#127918; Live Demo</button>
-    <button class="btn btn-secondary" onclick="showTransactions()">&#128202; On-Chain Transactions</button>
-  </div>
-
-  <!-- ═══ LIVE DEMO ═══ -->
+  <!-- ═══ LIVE DEMO — auto-open ═══ -->
   <div id="demo-section">
 
-    <!-- Step 1 -->
-    <div id="step1" class="step">
+    <!-- Step 1 — visible by default -->
+    <div id="step1" class="step visible">
       <div class="step-header">
         <div class="step-num">1</div>
         <div class="step-title">Discover the API</div>
@@ -363,28 +345,21 @@
 
   </div>
 
-  <!-- ═══ TRANSACTIONS ═══ -->
-  <div id="tx-section" style="display:none;">
-    <div class="section-title">On-Chain Proofs (Stellar Mainnet)</div>
-    <p class="step-desc" style="margin-bottom:16px;">All transactions are real, on Stellar mainnet, verifiable by anyone.</p>
-    <table class="tx-table">
-      <thead><tr><th>Operation</th><th>Tx Hash</th><th>Link</th></tr></thead>
-      <tbody>
-        <tr><td>First x402 settlement</td><td style="font-family:monospace;font-size:11px;">af4d17dd...</td><td><a href="https://stellarchain.io/transactions/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a" target="_blank">explorer &#8599;</a></td></tr>
-        <tr><td>Agent wallet sponsored</td><td style="font-family:monospace;font-size:11px;">a1b1117d...</td><td><a href="https://stellarchain.io/transactions/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f" target="_blank">explorer &#8599;</a></td></tr>
-        <tr><td>Treasury USDC trustline</td><td style="font-family:monospace;font-size:11px;">bc4a6cff...</td><td><a href="https://stellarchain.io/transactions/bc4a6cff448e00c106f9bb4e328acce8c1caaac749883bf83d94cf671624a036" target="_blank">explorer &#8599;</a></td></tr>
-        <tr><td>Soroban contract deploy</td><td style="font-family:monospace;font-size:11px;">c953fd69...</td><td><a href="https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0" target="_blank">explorer &#8599;</a></td></tr>
-        <tr><td>Soroban set_cap event</td><td style="font-family:monospace;font-size:11px;">b563aaff...</td><td><a href="https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308" target="_blank">explorer &#8599;</a></td></tr>
-        <tr><td>Soroban try_spend event</td><td style="font-family:monospace;font-size:11px;">8ebd6470...</td><td><a href="https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945" target="_blank">explorer &#8599;</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-
   <div class="footer">
-    <a href="https://github.com/ffarinas/x402-mcp-stellar-template">GitHub Repo</a> &middot;
-    MIT Licensed &middot;
-    Built for <a href="https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp">Stellar Hacks: Agents</a> &middot;
-    <span id="page-version" style="opacity:0.5">v3.0</span>
+    <a href="https://github.com/ffarinas/x402-mcp-stellar-template">GitHub</a> &middot;
+    <a href="https://stellarchain.io/address/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5" target="_blank">Treasury</a> &middot;
+    <a href="https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank">Agent</a> &middot;
+    <a href="#" onclick="document.getElementById('onchain-proofs').style.display=document.getElementById('onchain-proofs').style.display==='none'?'block':'none'; return false;">On-chain proofs</a> &middot;
+    Built for <a href="https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp">Stellar Hacks</a> &middot;
+    <span id="page-version" style="opacity:0.5">v3.1</span>
+    <div id="onchain-proofs" style="display:none; text-align:left; margin-top:12px; font-size:11px; line-height:2;">
+      <a href="https://stellarchain.io/transactions/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a" target="_blank">x402 settlement</a> &middot;
+      <a href="https://stellarchain.io/transactions/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f" target="_blank">Agent sponsored</a> &middot;
+      <a href="https://stellarchain.io/transactions/bc4a6cff448e00c106f9bb4e328acce8c1caaac749883bf83d94cf671624a036" target="_blank">USDC trustline</a> &middot;
+      <a href="https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0" target="_blank">Soroban deploy</a> &middot;
+      <a href="https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308" target="_blank">set_cap</a> &middot;
+      <a href="https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945" target="_blank">try_spend</a>
+    </div>
   </div>
 
 </div>
