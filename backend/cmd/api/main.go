@@ -13,8 +13,12 @@
 package main
 
 import (
+	"bytes"
 	"database/sql"
+	"encoding/json"
 	"log"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"time"
 
@@ -22,8 +26,10 @@ import (
 	"github.com/ffarinas/x402-mcp-stellar-template/internal/api"
 	"github.com/ffarinas/x402-mcp-stellar-template/internal/config"
 	db "github.com/ffarinas/x402-mcp-stellar-template/internal/db/sqlc"
+	"github.com/ffarinas/x402-mcp-stellar-template/internal/stellar"
 
 	"github.com/getsentry/sentry-go"
+	"github.com/gin-gonic/gin"
 	_ "github.com/lib/pq"
 	"github.com/sirupsen/logrus"
 )
@@ -94,8 +100,87 @@ func main() {
 	// The cost is absorbed by the operator (~$0.02/call in Apify+OpenAI).
 	server.Router().POST("/api/demo/sentiment", exampleEndpoints.X402Sentiment)
 
+	// Paid demo endpoint — agent pays REAL USDC before getting the response.
+	// Used by the landing page to show actual money movement on Stellar.
+	// Requires DEMO_AGENT_SECRET in .env (the agent wallet's S-key).
+	if agentSecret := os.Getenv("DEMO_AGENT_SECRET"); agentSecret != "" {
+		passphrase := "Public Global Stellar Network ; September 2015"
+		agentPayer, err := stellar.NewSponsor(agentSecret, passphrase)
+		if err != nil {
+			logrus.WithError(err).Warn("DEMO_AGENT_SECRET invalid — paid demo disabled")
+		} else {
+			treasuryAddr := cfg.X402TreasuryAddress
+			usdcIssuer := cfg.X402USDCIssuer
+			logrus.WithFields(logrus.Fields{
+				"agent":    agentPayer.TreasuryAddress(),
+				"treasury": treasuryAddr,
+			}).Info("paid demo endpoint enabled (agent → treasury USDC)")
+
+			server.Router().POST("/api/demo/paid-sentiment", func(c *gin.Context) {
+				var req struct {
+					Topic string `json:"topic" binding:"required"`
+				}
+				if err := c.ShouldBindJSON(&req); err != nil {
+					c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+					return
+				}
+
+				// Step 1: Agent pays 0.10 USDC to treasury on Stellar mainnet
+				txHash, err := agentPayer.TransferUSDC(
+					c.Request.Context(), treasuryAddr, "0.1000000", usdcIssuer,
+				)
+				if err != nil {
+					c.JSON(http.StatusPaymentRequired, gin.H{
+						"error":         "payment_failed",
+						"message":       err.Error(),
+						"agent_address": agentPayer.TreasuryAddress(),
+						"agent_balance": getUSDCBalance(agentPayer, usdcIssuer),
+						"required":      "0.10 USDC",
+					})
+					return
+				}
+
+				// Step 2: Payment settled — run the real Apify+OpenAI analysis
+				body, _ := json.Marshal(map[string]string{"topic": req.Topic})
+				fakeReq := httptest.NewRequest("POST", "/api/demo/sentiment", bytes.NewReader(body))
+				fakeReq.Header.Set("Content-Type", "application/json")
+				w := httptest.NewRecorder()
+				server.Router().ServeHTTP(w, fakeReq)
+
+				var analysis json.RawMessage
+				json.Unmarshal(w.Body.Bytes(), &analysis)
+
+				c.JSON(http.StatusOK, gin.H{
+					"payment": gin.H{
+						"tx_hash":  txHash,
+						"amount":   "0.10",
+						"asset":    "USDC",
+						"from":     agentPayer.TreasuryAddress(),
+						"to":       treasuryAddr,
+						"explorer": "https://stellar.expert/explorer/public/tx/" + txHash,
+					},
+					"analysis": analysis,
+				})
+			})
+		}
+	} else {
+		logrus.Warn("DEMO_AGENT_SECRET not set — paid demo endpoint disabled, using free demo only")
+	}
+
 	logrus.WithField("address", cfg.ServerAddress).Info("starting HTTP server")
 	if err := server.Start(cfg.ServerAddress); err != nil {
 		logrus.WithError(err).Fatal("cannot start server")
 	}
+}
+
+// getUSDCBalance reads the current USDC balance of a Sponsor's keypair from Horizon.
+// Returns "unknown" on any error — used for diagnostic info in error responses.
+func getUSDCBalance(s *stellar.Sponsor, usdcIssuer string) string {
+	// Sponsor doesn't expose a USDC balance method, so we reuse TreasuryBalance
+	// as a proxy. For the paid demo, "treasury" is actually the agent keypair.
+	bal, err := s.TreasuryBalance(nil)
+	if err != nil {
+		return "unknown"
+	}
+	return bal + " XLM (check USDC on explorer)"
 }
