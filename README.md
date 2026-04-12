@@ -17,8 +17,8 @@ Visit **[rivalyze.ffarinas.com](https://rivalyze.ffarinas.com)** to walk through
 3. **Real Analysis** — Apify scrapes ~15 Instagram posts, OpenAI analyzes sentiment (live, ~15s)
 4. **On-chain proof** — see the USDC settlement on Stellar mainnet via Horizon
 
-Treasury: [`GAVHN...75TX5`](https://stellar.expert/explorer/public/account/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5) |
-Agent: [`GDJP...D5GT`](https://stellar.expert/explorer/public/account/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT)
+Treasury: [`GAVHN...75TX5`](https://stellarchain.io/address/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5) |
+Agent: [`GDJP...D5GT`](https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT)
 
 ---
 
@@ -137,18 +137,18 @@ Handler runs ──> { sentiment, score, summary, sources, keywords }
 
 ## On-chain proofs (Stellar mainnet)
 
-Every transaction is verifiable on stellar.expert:
+Every transaction is verifiable on StellarChain:
 
 | What | Tx |
 |---|---|
-| First x402 settlement (0.10 USDC) | [`af4d17dd...`](https://stellar.expert/explorer/public/tx/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a) |
-| Agent wallet sponsored (2 XLM) | [`a1b1117d...`](https://stellar.expert/explorer/public/tx/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f) |
-| Treasury USDC trustline | [`bc4a6cff...`](https://stellar.expert/explorer/public/tx/bc4a6cff448e00c106f9bb4e328acce8c1caaac749883bf83d94cf671624a036) |
-| Soroban contract deploy | [`c953fd69...`](https://stellar.expert/explorer/public/tx/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0) |
-| Soroban set_cap event | [`b563aaff...`](https://stellar.expert/explorer/public/tx/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308) |
-| Soroban try_spend event | [`8ebd6470...`](https://stellar.expert/explorer/public/tx/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945) |
+| First x402 settlement (0.10 USDC) | [`af4d17dd...`](https://stellarchain.io/transactions/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a) |
+| Agent wallet sponsored (2 XLM) | [`a1b1117d...`](https://stellarchain.io/transactions/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f) |
+| Treasury USDC trustline | [`bc4a6cff...`](https://stellarchain.io/transactions/bc4a6cff448e00c106f9bb4e328acce8c1caaac749883bf83d94cf671624a036) |
+| Soroban contract deploy | [`c953fd69...`](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0) |
+| Soroban set_cap event | [`b563aaff...`](https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308) |
+| Soroban try_spend event | [`8ebd6470...`](https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945) |
 
-**Contract:** [`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellar.expert/explorer/public/contract/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
+**Contract:** [`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
 
 ---
 

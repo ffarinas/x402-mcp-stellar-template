@@ -270,7 +270,7 @@ similar** — this is the only time the S-key will be shown.
    - **At least 1 USDC** if they want to seed test wallets or fund their
      own demo agent from this VPS later (Freighter will prompt to
      establish the USDC trustline first — accept it)
-3. Wait until both transfers are confirmed on stellar.expert.
+3. Wait until both transfers are confirmed on stellarchain.io.
 
 ---
 
@@ -385,7 +385,7 @@ cat > .env <<EOF
 VITE_API_URL=https://<DOMAIN>
 VITE_STELLAR_NETWORK=pubnet
 VITE_HORIZON_URL=https://horizon.stellar.org
-VITE_EXPLORER_URL=https://stellar.expert/explorer/public
+VITE_EXPLORER_URL=https://stellarchain.io/explorer/public
 VITE_USDC_ISSUER=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN
 VITE_USDC_CODE=USDC
 VITE_SENTRY_DSN=

@@ -157,7 +157,7 @@ func main() {
 						"asset":    "USDC",
 						"from":     agentPayer.TreasuryAddress(),
 						"to":       treasuryAddr,
-						"explorer": "https://stellar.expert/explorer/public/tx/" + txHash,
+						"explorer": "https://stellarchain.io/transactions/" + txHash,
 					},
 					"analysis": analysis,
 				})

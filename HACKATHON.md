@@ -59,38 +59,38 @@ via OpenAI `gpt-5-mini`, and monetizes the result at $0.10 USDC per call
 **On-chain contract:** the `agent_budget` Soroban contract is deployed on
 **mainnet** at `CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`,
 using the production treasury `GAVHN…75TX5` as operator. Every set_cap and
-try_spend call emits events on-chain, auditable via stellar.expert.
+try_spend call emits events on-chain, auditable via stellarchain.io.
 
 ---
 
 ## On-chain proofs
 
-All transactions are verifiable on stellar.expert.
+All transactions are verifiable on stellarchain.io.
 
 ### Stellar mainnet (x402 payment settlements)
 
 | What | Tx | Link |
 |---|---|---|
-| First sponsored agent wallet (CreateAccount, 2 XLM from treasury) | `e8c93da6…` | [explorer](https://stellar.expert/explorer/public/tx/e8c93da60511a222e6b125f674b15db661dc708036107393d10ef01b613bf744) |
-| USDC trustline establishment | `d46c7f91…` | [explorer](https://stellar.expert/explorer/public/tx/d46c7f91229258d1ca1b64bbd10b839a6697d66933df22ad7728f02930ea2190) |
-| Treasury → burner USDC funding | `14d6e7fa…` | [explorer](https://stellar.expert/explorer/public/tx/14d6e7fa9337e206e8ca737b796c027729369fe09ce9614ade1d2c6c150a8680) |
-| **First live x402 settlement (0.04 USDC via OZ facilitator)** | `af4d17dd…` | [explorer](https://stellar.expert/explorer/public/tx/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a) |
-| Production deploy sponsor (second agent from live VPS) | `a1b1117d…` | [explorer](https://stellar.expert/explorer/public/tx/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f) |
+| First sponsored agent wallet (CreateAccount, 2 XLM from treasury) | `e8c93da6…` | [explorer](https://stellarchain.io/transactions/e8c93da60511a222e6b125f674b15db661dc708036107393d10ef01b613bf744) |
+| USDC trustline establishment | `d46c7f91…` | [explorer](https://stellarchain.io/transactions/d46c7f91229258d1ca1b64bbd10b839a6697d66933df22ad7728f02930ea2190) |
+| Treasury → burner USDC funding | `14d6e7fa…` | [explorer](https://stellarchain.io/transactions/14d6e7fa9337e206e8ca737b796c027729369fe09ce9614ade1d2c6c150a8680) |
+| **First live x402 settlement (0.04 USDC via OZ facilitator)** | `af4d17dd…` | [explorer](https://stellarchain.io/transactions/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a) |
+| Production deploy sponsor (second agent from live VPS) | `a1b1117d…` | [explorer](https://stellarchain.io/transactions/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f) |
 
 **Production treasury wallet:**
-[`GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5`](https://stellar.expert/explorer/public/account/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5)
+[`GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5`](https://stellarchain.io/address/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5)
 
 ### Stellar mainnet (Soroban spending-limits contract)
 
 | What | Tx | Link |
 |---|---|---|
-| Contract WASM upload | `11fe5932…` | [explorer](https://stellar.expert/explorer/public/tx/11fe5932c01b4952e6398df589cd524ec1c31901616bf913c4482ca96fdfa025) |
-| Contract deploy | `c953fd69…` | [explorer](https://stellar.expert/explorer/public/tx/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0) |
-| `set_cap` (1 USDC daily cap, emitted `cap_set` event) | `b563aaff…` | [explorer](https://stellar.expert/explorer/public/tx/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308) |
-| `try_spend` (0.1 USDC approved, emitted `paid_call` event) | `35683406…` | [explorer](https://stellar.expert/explorer/public/tx/35683406626c36f4ecaca5cfd21df14c0fa99a33810a8f2bc381fe0062c5b862) |
+| Contract WASM upload | `11fe5932…` | [explorer](https://stellarchain.io/transactions/11fe5932c01b4952e6398df589cd524ec1c31901616bf913c4482ca96fdfa025) |
+| Contract deploy | `c953fd69…` | [explorer](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0) |
+| `set_cap` (1 USDC daily cap, emitted `cap_set` event) | `b563aaff…` | [explorer](https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308) |
+| `try_spend` (0.1 USDC approved, emitted `paid_call` event) | `35683406…` | [explorer](https://stellarchain.io/transactions/35683406626c36f4ecaca5cfd21df14c0fa99a33810a8f2bc381fe0062c5b862) |
 
 **Contract address (mainnet):**
-[`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellar.expert/explorer/public/contract/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
+[`CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`](https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ)
 
 ---
 
@@ -100,7 +100,7 @@ All transactions are verifiable on stellar.expert.
 
 1. Open <https://rivalyze.ffarinas.com> — operator dashboard with live SSE feed
 2. Open `/api/catalog` — JSON catalog of the paid endpoint with price + USDC SAC
-3. Click any tx hash above → stellar.expert
+3. Click any tx hash above → stellarchain.io
 
 ### Click-and-try path (~2 minutes)
 

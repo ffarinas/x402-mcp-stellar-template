@@ -20,7 +20,7 @@
 //   - Account must have a USDC trustline established (x402-mcp init
 //     does this automatically as its second step)
 //
-// On success, prints the tx hash and a stellar.expert link.
+// On success, prints the tx hash and a stellarchain.io link.
 
 package main
 
@@ -90,5 +90,5 @@ func main() {
 	fmt.Println()
 	fmt.Println("✓ Payment submitted successfully")
 	fmt.Printf("  tx hash: %s\n", hash)
-	fmt.Printf("  view:    https://stellar.expert/explorer/public/tx/%s\n", hash)
+	fmt.Printf("  view:    https://stellarchain.io/transactions/%s\n", hash)
 }

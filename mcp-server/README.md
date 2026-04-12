@@ -103,7 +103,7 @@ To go live (Day 4 of the hackathon plan):
    network
 4. The OpenZeppelin facilitator verifies the signature, settles the
    payment on Stellar, and the response includes a real `tx_hash`
-   linking to `stellar.expert/explorer/public/tx/...`
+   linking to `stellarchain.io/transactions/...`
 
 The budget enforcement (per-call / per-session / per-day) is the safety
 net during this transition. Don't disable it.

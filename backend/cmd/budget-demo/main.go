@@ -6,7 +6,7 @@
 // (DailyCapExceeded), and every event is emitted on-chain for audit.
 //
 // Output is video-friendly: narrated steps with sleeps, tx hashes printed
-// with stellar.expert links, and clear success/failure indicators.
+// with stellarchain.io links, and clear success/failure indicators.
 //
 // Prerequisites:
 //   - `stellar` CLI installed and authed (stellar keys generate ffarinas --network testnet)
@@ -76,7 +76,7 @@ func fail(s string) {
 }
 
 func explorerLink(tx string) string {
-	// Use "public" for mainnet (stellar.expert's path for pubnet) and
+	// Use "public" for mainnet (stellarchain.io's path for pubnet) and
 	// "testnet" for anything else. The contract is deployed on mainnet
 	// by default so this defaults to the pubnet explorer.
 	network := env("STELLAR_NETWORK", defaultNetwork)
@@ -84,7 +84,7 @@ func explorerLink(tx string) string {
 	if network != "mainnet" {
 		path = "testnet"
 	}
-	return fmt.Sprintf("https://stellar.expert/explorer/%s/tx/%s", path, tx)
+	return fmt.Sprintf("https://stellarchain.io/explorer/%s/tx/%s", path, tx)
 }
 
 func main() {
@@ -203,17 +203,17 @@ func main() {
 	fmt.Printf("  %s✓%s Every paid call was checked on-chain before settlement\n", color.green(), color.reset())
 	fmt.Printf("  %s✓%s Events emitted for full audit trail (cap_set + paid_call × N)\n", color.green(), color.reset())
 	fmt.Printf("  %s✓%s Over-cap spend was rejected BEFORE any USDC moved\n", color.green(), color.reset())
-	fmt.Printf("  %s✓%s All transactions visible on stellar.expert\n", color.green(), color.reset())
+	fmt.Printf("  %s✓%s All transactions visible on stellarchain.io\n", color.green(), color.reset())
 	fmt.Println()
 	fmt.Printf("  This is the %son-chain differentiator%s for the x402-mcp-stellar-template:\n", color.bold(), color.reset())
 	fmt.Println("  smart account with enforced spending limits + immutable attestation.")
 	fmt.Println()
-	// stellar.expert uses "public" for mainnet in URL paths, "testnet" for testnet
+	// stellarchain.io uses "public" for mainnet in URL paths, "testnet" for testnet
 	explorerNetwork := "public"
 	if network != "mainnet" {
 		explorerNetwork = "testnet"
 	}
-	fmt.Printf("  Contract: %shttps://stellar.expert/explorer/%s/contract/%s%s\n",
+	fmt.Printf("  Contract: %shttps://stellarchain.io/explorer/%s/contract/%s%s\n",
 		color.cyan(), explorerNetwork, contract, color.reset())
 	fmt.Println()
 }

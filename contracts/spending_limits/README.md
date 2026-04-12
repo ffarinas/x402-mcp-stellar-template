@@ -44,7 +44,7 @@ match the x402 v2 integer-amount convention.
 | `("cap_set", operator, agent)` | `i128` (new cap) | `set_cap` is called |
 | `("paid_call", operator, agent)` | `(i128 amount, i128 new_total, u64 day_start)` | `try_spend` succeeds |
 
-Every event is queryable via `stellar.expert` or any Horizon-compatible indexer.
+Every event is queryable via `stellarchain.io` or any Horizon-compatible indexer.
 
 ## Day rollover
 
@@ -58,15 +58,15 @@ auto-resets. No manual reset or cron job needed.
 
 - **Contract ID**: `CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ`
 - **Operator / deployer**: `GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5` (production x402 treasury)
-- **WASM upload tx**: [`11fe5932...`](https://stellar.expert/explorer/public/tx/11fe5932c01b4952e6398df589cd524ec1c31901616bf913c4482ca96fdfa025)
-- **Contract create tx**: [`c953fd69...`](https://stellar.expert/explorer/public/tx/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0)
-- **Explorer**: https://stellar.expert/explorer/public/contract/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ
+- **WASM upload tx**: [`11fe5932...`](https://stellarchain.io/transactions/11fe5932c01b4952e6398df589cd524ec1c31901616bf913c4482ca96fdfa025)
+- **Contract create tx**: [`c953fd69...`](https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0)
+- **Explorer**: https://stellarchain.io/contracts/CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ
 
 Sample transactions demonstrating it works end-to-end on mainnet:
 
-- **`set_cap`** (1 USDC daily cap on agent `GDJP…D5GT`): [`f6aab56d...`](https://stellar.expert/explorer/public/tx/f6aab56d42fa26f928fa2377bf1ccd842f8ba765b2faa729c2c94e7da0fba6bd) — emitted `cap_set` event
-- **`try_spend`** (0.1 USDC spend, returned 0.9 USDC remaining): [`8ebd6470...`](https://stellar.expert/explorer/public/tx/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945) — emitted `paid_call` event
-- **`try_spend`** (another 0.5 USDC, cumulative 0.6): [`1b8813c9...`](https://stellar.expert/explorer/public/tx/1b8813c9174963c8c526be65fd6cce9cedb642c033291ef6494535e940508f92)
+- **`set_cap`** (1 USDC daily cap on agent `GDJP…D5GT`): [`f6aab56d...`](https://stellarchain.io/transactions/f6aab56d42fa26f928fa2377bf1ccd842f8ba765b2faa729c2c94e7da0fba6bd) — emitted `cap_set` event
+- **`try_spend`** (0.1 USDC spend, returned 0.9 USDC remaining): [`8ebd6470...`](https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945) — emitted `paid_call` event
+- **`try_spend`** (another 0.5 USDC, cumulative 0.6): [`1b8813c9...`](https://stellarchain.io/transactions/1b8813c9174963c8c526be65fd6cce9cedb642c033291ef6494535e940508f92)
 
 ### Testnet (previous deployment)
 

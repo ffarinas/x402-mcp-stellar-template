@@ -126,5 +126,5 @@ func main() {
 	}
 
 	fmt.Printf("✓ Trustline established. tx: %s\n", resp.Hash)
-	fmt.Printf("  https://stellar.expert/explorer/public/tx/%s\n", resp.Hash)
+	fmt.Printf("  https://stellarchain.io/transactions/%s\n", resp.Hash)
 }
