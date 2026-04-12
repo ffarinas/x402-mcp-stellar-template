@@ -133,13 +133,6 @@
     padding: 10px 14px; border-radius: 0 8px 8px 0;
     font-size: 12px; color: var(--dim); margin-top: 12px; line-height: 1.6;
   }
-  /* CTA section */
-  .cta-section {
-    background: linear-gradient(135deg, #0d1a2e, #11172a); border: 1px solid var(--border);
-    border-radius: 12px; padding: 28px; text-align: center; margin-top: 48px;
-  }
-  .cta-section h3 { font-size: 18px; margin-bottom: 8px; }
-  .cta-section p { color: var(--dim); font-size: 13px; margin-bottom: 16px; }
   /* Mobile */
   @media (max-width: 640px) {
     .container { padding: 24px 14px; }
@@ -288,27 +281,25 @@
     <div id="step3" class="step">
       <div class="step-header">
         <div class="step-num">3</div>
-        <div class="step-title">See the real response (Apify + OpenAI)</div>
-        <span class="role-tag role-saas">SaaS server</span>
+        <div class="step-title">Pay &amp; get the real response</div>
+        <span class="role-tag role-both">Both sides</span>
         <span class="badge badge-live">LIVE</span>
       </div>
       <p class="step-desc">
-        <strong>This runs on the SaaS owner's production server</strong> — the
-        same handler that agents pay $0.10 USDC to access. Apify scrapes ~15
+        <strong>This is REAL.</strong> The agent pays <strong style="color:var(--warn)">0.10 USDC</strong>
+        on Stellar mainnet, then the SaaS server runs the handler: Apify scrapes ~15
         real Instagram posts about your topic, OpenAI analyzes the sentiment.
         <br><br>
-        In this demo we're calling the handler directly on the server (no
-        payment required). In production, the agent's MCP client would sign
-        an x402 payment with its Stellar wallet, the OpenZeppelin facilitator
-        would settle the USDC on-chain, and only then the handler runs.
+        Watch the balance bar — the agent's USDC goes down, the treasury's goes up.
+        If the agent runs out of funds, you'll see the payment rejection.
       </p>
       <div class="hint">
-        &#128161; <strong>Try any topic</strong> — this is a REAL call to Apify + OpenAI.
-        Takes ~15-20 seconds. The operator absorbs the API cost for this demo.
+        &#128161; <strong>Each click costs 0.10 USDC</strong> — real money on Stellar mainnet.
+        Takes ~20-30 seconds (payment + Apify + OpenAI).
       </div>
       <div class="input-row">
         <input type="text" id="demo-topic" value="stellar blockchain" placeholder="Type anything...">
-        <button class="btn btn-sm btn-primary" id="demo-btn" onclick="runStep3()">Run real analysis</button>
+        <button class="btn btn-sm btn-primary" id="demo-btn" onclick="runStep3()">Pay 0.10 USDC &amp; analyze</button>
       </div>
       <div id="step3-result" class="code-block" style="display:none;"></div>
     </div>
@@ -317,23 +308,40 @@
     <div id="step4" class="step">
       <div class="step-header">
         <div class="step-num">4</div>
-        <div class="step-title">See the money on-chain</div>
+        <div class="step-title">Verify on-chain (Stellar mainnet)</div>
+        <span class="role-tag role-both">Both sides</span>
         <span class="badge badge-live">LIVE</span>
       </div>
       <p class="step-desc">
-        Latest USDC movements on the operator's treasury, loaded live from
-        Stellar Horizon. The demo endpoint above runs without payment so
-        you can try it freely — these are from real agent x402 settlements.
+        The payment from Step 3 just settled on Stellar mainnet.
+        <strong>Click the link below to verify the transaction on stellar.expert.</strong>
       </p>
-      <div id="step4-effects" class="code-block" style="font-size:13px; line-height:2.2;">
-        <span class="loading">Loading from Horizon...</span>
+
+      <!-- Dynamic receipt — filled by JS after Step 3 completes -->
+      <div id="step4-receipt" class="receipt">
+        <span class="loading">Waiting for payment data...</span>
       </div>
-      <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
-        <a href="https://stellar.expert/explorer/public/account/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5" target="_blank" class="btn btn-sm btn-primary">
-          &#128188; Operator treasury &#8599;
+
+      <!-- Live balances (updated after payment) -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;">
+        <div style="background:#060a14; border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:11px; color:var(--dim); text-transform:uppercase; margin-bottom:6px;">Treasury balance</div>
+          <div style="font-size:22px; font-weight:700; color:var(--good);" id="bal-treasury-step4"><span class="loading">...</span></div>
+          <div style="font-size:11px; color:var(--dim);">USDC</div>
+        </div>
+        <div style="background:#060a14; border:1px solid var(--border); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:11px; color:var(--dim); text-transform:uppercase; margin-bottom:6px;">Agent balance</div>
+          <div style="font-size:22px; font-weight:700; color:var(--accent);" id="bal-agent-step4"><span class="loading">...</span></div>
+          <div style="font-size:11px; color:var(--dim);">USDC</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://stellar.expert/explorer/public/account/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5" target="_blank" class="btn btn-sm btn-secondary">
+          &#128188; Treasury on explorer &#8599;
         </a>
         <a href="https://stellar.expert/explorer/public/account/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank" class="btn btn-sm btn-secondary">
-          &#129302; Agent wallet &#8599;
+          &#129302; Agent on explorer &#8599;
         </a>
       </div>
     </div>
@@ -357,19 +365,11 @@
     </table>
   </div>
 
-  <div class="cta-section">
-    <h3>Want to monetize your own API?</h3>
-    <p>Fork this template and start accepting agent payments in USDC. Node, Python, or Go — your choice.</p>
-    <a href="https://github.com/ffarinas/x402-mcp-stellar-template" target="_blank" class="btn btn-primary" style="display:inline-block;">
-      View on GitHub &#8599;
-    </a>
-  </div>
-
   <div class="footer">
     <a href="https://github.com/ffarinas/x402-mcp-stellar-template">GitHub Repo</a> &middot;
     MIT Licensed &middot;
     Built for <a href="https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp">Stellar Hacks: Agents</a> &middot;
-    <span id="page-version" style="opacity:0.5">v2.0</span>
+    <span id="page-version" style="opacity:0.5">v2.2</span>
   </div>
 
 </div>
@@ -477,36 +477,12 @@ async function runStep2() {
   }
 }
 
-async function loadRecentEffects() {
-  const el = document.getElementById('step4-effects');
-  try {
-    const resp = await fetch('https://horizon.stellar.org/accounts/' + TREASURY + '/effects?order=desc&limit=10');
-    const data = await resp.json();
-    const records = (data._embedded?.records || []).filter(r =>
-      (r.type === 'account_credited' || r.type === 'account_debited')
-      && r.asset_code === 'USDC'
-    );
-    if (records.length === 0) {
-      el.innerHTML = '<span class="dim">No USDC movements found yet.</span>';
-      return;
-    }
-    let html = '';
-    for (const r of records) {
-      const date = new Date(r.created_at).toLocaleString();
-      const asset = r.asset_code || 'XLM';
-      const amount = parseFloat(r.amount).toFixed(2);
-      const isCredit = r.type === 'account_credited';
-      const label = isCredit
-        ? '<span class="str">+ received</span>'
-        : '<span class="err">- sent</span>';
-      html += '<div>' + date + ' · ' + label + ' <span class="num">' + amount + '</span> ' + asset + '</div>';
-    }
-    el.innerHTML = html;
-  } catch (e) {
-    el.innerHTML = '<div style="border-left:3px solid var(--bad); padding:10px 14px; border-radius:0 8px 8px 0; background:#1a0d0d;">' +
-      '<strong style="color:var(--bad);">Horizon unavailable:</strong> <span class="err">' + e.message + '</span><br>' +
-      '<small style="color:var(--dim);">Stellar Horizon API may be rate-limited. Try refreshing in 30 seconds.</small></div>';
-  }
+function refreshStep4Balances() {
+  loadUSDC(TREASURY, 'bal-treasury-step4');
+  loadUSDC(AGENT, 'bal-agent-step4');
+  // Also refresh the top balance bar
+  loadUSDC(TREASURY, 'bal-treasury');
+  loadUSDC(AGENT, 'bal-agent');
 }
 
 async function runStep3() {
@@ -515,30 +491,77 @@ async function runStep3() {
   const btn = document.getElementById('demo-btn');
 
   el.style.display = 'block';
-  el.innerHTML = '<span class="loading">Calling Apify + OpenAI... ~15-20 seconds...</span>';
+  el.innerHTML = '<span class="loading">Paying 0.10 USDC on Stellar + calling Apify + OpenAI... ~20-30 seconds...</span>';
   btn.disabled = true;
-  btn.textContent = 'Analyzing...';
+  btn.textContent = 'Paying + Analyzing...';
 
   try {
-    const resp = await fetch('/api/demo/sentiment', {
+    const resp = await fetch('/api/demo/paid-sentiment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ topic })
     });
     const data = await resp.json();
-    el.innerHTML = syntaxHighlight(JSON.stringify(data, null, 2));
+
+    // Payment failed (insufficient funds or other error)
+    if (resp.status === 402 || data.error) {
+      el.innerHTML = '<div style="border-left:3px solid var(--bad); padding:12px 14px; border-radius:0 8px 8px 0; background:#1a0d0d;">' +
+        '<strong style="color:var(--bad);">Payment failed</strong><br>' +
+        '<span style="color:var(--dim);">' + (data.message || data.error) + '</span><br>' +
+        '<small style="color:var(--dim); margin-top:6px; display:block;">Agent address: ' + (data.agent_address || AGENT) + '<br>Required: ' + (data.required || '0.10 USDC') + '</small>' +
+        '</div>';
+      btn.disabled = false;
+      btn.textContent = 'Pay 0.10 USDC & analyze';
+      refreshStep4Balances();
+      // Still show Step 4 so they see the balance
+      document.getElementById('step4').classList.add('visible');
+      document.getElementById('step4').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('step4-receipt').innerHTML =
+        '<div style="color:var(--bad); font-weight:600;">Payment rejected — agent has insufficient USDC.</div>' +
+        '<div style="color:var(--dim); font-size:12px; margin-top:6px;">Fund the agent wallet to continue. This is what happens in production when an agent runs out of budget.</div>';
+      return;
+    }
+
+    // Success — show analysis
+    const analysis = data.analysis || {};
+    el.innerHTML = syntaxHighlight(JSON.stringify(analysis, null, 2));
     markDone(3);
-    const engine = data.engine || 'unknown';
-    const sources = data.sources || 0;
-    addNarrative('step3', 'Real sentiment data from <strong style="color:var(--accent)">' + engine + '</strong> (' + sources + ' sources). In production, this only runs <strong>after USDC settlement on Stellar</strong>. Check the on-chain proof below.');
+
+    const engine = analysis.engine || 'unknown';
+    const sources = analysis.sources || 0;
+    const payment = data.payment || {};
+    addNarrative('step3', '<strong style="color:var(--good);">Paid ' + payment.amount + ' USDC</strong> on Stellar mainnet (tx: <code style="font-size:10px;">' + (payment.tx_hash || '').substring(0, 12) + '...</code>). Real data from <strong style="color:var(--accent)">' + engine + '</strong> (' + sources + ' sources).');
+
+    // Show Step 4 with the REAL tx from THIS call
     document.getElementById('step4').classList.add('visible');
     document.getElementById('step4').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    loadRecentEffects();
+
+    // Populate receipt dynamically
+    const receiptEl = document.getElementById('step4-receipt');
+    receiptEl.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+        '<div>' +
+          '<div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Settlement from this call</div>' +
+          '<div style="font-size:18px; font-weight:700; color:var(--good);">-0.10 USDC (agent) &rarr; +0.10 USDC (treasury)</div>' +
+          '<div style="font-size:12px; color:var(--dim); margin-top:4px;">' +
+            'From <span style="color:var(--accent)">' + (payment.from || '').substring(0, 4) + '...' + (payment.from || '').slice(-4) + '</span> &rarr; ' +
+            'To <span style="color:var(--good)">' + (payment.to || '').substring(0, 4) + '...' + (payment.to || '').slice(-4) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<a href="' + (payment.explorer || '#') + '" target="_blank" class="btn btn-sm btn-primary" style="white-space:nowrap;">Verify on stellar.expert &nearr;</a>' +
+      '</div>' +
+      '<div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(34,211,164,0.2); font-family:monospace; font-size:11px; color:var(--dim); word-break:break-all;">' +
+        'tx: ' + (payment.tx_hash || 'unknown') +
+      '</div>';
+
+    // Refresh balances after payment settled
+    refreshStep4Balances();
+
   } catch (e) {
-    showError(el, e, 'Apify or OpenAI may be rate-limited. Try a different topic or wait 30 seconds.');
+    showError(el, e, 'The payment or analysis failed. Try again in a few seconds.');
   }
   btn.disabled = false;
-  btn.textContent = 'Run real analysis';
+  btn.textContent = 'Pay 0.10 USDC & analyze';
 }
 
 function syntaxHighlight(json) {
