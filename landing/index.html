@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402-mcp-stellar-template — Live Demo</title>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #11172a;
+    --border: #1f2744;
+    --text: #e6e9f4;
+    --dim: #8b92a8;
+    --accent: #00d4ff;
+    --good: #22d3a4;
+    --warn: #ff6b35;
+    --bad: #ff4d6d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--dim); font-size: 15px; margin-bottom: 24px; }
+  .balance-bar {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 20px; margin-bottom: 28px;
+    font-size: 13px; align-items: center;
+  }
+  .balance-item { display: flex; align-items: center; gap: 6px; }
+  .balance-label { color: var(--dim); }
+  .balance-value { font-weight: 700; font-family: monospace; }
+  .balance-value.accent { color: var(--accent); }
+  .balance-value.good { color: var(--good); }
+  .balance-value.warn { color: var(--warn); }
+  .buttons { display: flex; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 28px; border-radius: 10px; font-size: 15px;
+    font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 10px 20px; font-size: 13px; border-radius: 8px; }
+  .step {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; margin-bottom: 20px; display: none;
+  }
+  .step.visible { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+  .step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .step-num {
+    width: 28px; height: 28px; background: var(--accent); color: var(--bg);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .step-title { font-size: 16px; font-weight: 600; }
+  .step-desc { color: var(--dim); font-size: 13px; margin-bottom: 14px; }
+  .role-tag {
+    display: inline-block; padding: 2px 10px; border-radius: 20px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .role-saas { background: #1a2940; color: var(--accent); border: 1px solid var(--accent); }
+  .role-agent { background: #1a3025; color: var(--good); border: 1px solid var(--good); }
+  .role-both { background: #2a1a10; color: var(--warn); border: 1px solid var(--warn); }
+  .code-block {
+    background: #060a14; border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px; font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 12px; line-height: 1.7; overflow-x: auto; white-space: pre-wrap;
+    word-break: break-all; color: var(--dim); max-height: 350px; overflow-y: auto;
+  }
+  .code-block .key { color: var(--accent); }
+  .code-block .str { color: var(--good); }
+  .code-block .num { color: var(--warn); }
+  .code-block .err { color: var(--bad); }
+  .input-row { display: flex; gap: 12px; margin-bottom: 14px; }
+  .input-row input {
+    flex: 1; padding: 10px 14px; background: #060a14; border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-size: 14px;
+  }
+  .input-row input:focus { outline: none; border-color: var(--accent); }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; margin-left: 8px;
+  }
+  .badge-402 { background: var(--bad); color: white; }
+  .badge-200 { background: var(--good); color: var(--bg); }
+  .badge-live { background: var(--accent); color: var(--bg); }
+  .tx-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  .tx-table th, .tx-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .tx-table th { color: var(--dim); font-weight: 500; text-transform: uppercase; font-size: 11px; }
+  .tx-table a { color: var(--accent); text-decoration: none; }
+  .tx-table a:hover { text-decoration: underline; }
+  .hint { background: #0d1a2e; border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 12px; color: var(--dim); margin-bottom: 14px; }
+  .receipt {
+    background: linear-gradient(135deg, #0d2818, #0a1a2e); border: 1px solid var(--good);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; font-size: 13px;
+  }
+  .section-title { font-size: 20px; font-weight: 600; margin-bottom: 16px; margin-top: 40px; }
+  .footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 12px; text-align: center; }
+  .footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>x402-mcp-stellar-template <span>Live Demo</span></h1>
+  <p class="subtitle">
+    The missing glue for agent-monetized APIs on Stellar.
+    Walk through the x402 payment flow step by step — real API, real Stellar mainnet.
+  </p>
+
+  <!-- Balance bar — loaded live from Horizon -->
+  <div class="balance-bar" id="balance-bar">
+    <div class="balance-item">
+      <span class="balance-label">SaaS operator (treasury):</span>
+      <span class="balance-value good" id="bal-treasury">loading...</span>
+      <span class="balance-label">USDC</span>
+    </div>
+    <div class="balance-item"><span class="balance-label">|</span></div>
+    <div class="balance-item">
+      <span class="balance-label">Agent wallet:</span>
+      <span class="balance-value accent" id="bal-agent">loading...</span>
+      <span class="balance-label">USDC</span>
+    </div>
+    <div class="balance-item"><span class="balance-label">|</span></div>
+    <div class="balance-item">
+      <span class="balance-label">Cost per call:</span>
+      <span class="balance-value warn">$0.10 USDC</span>
+    </div>
+    <div class="balance-item"><span class="balance-label">|</span></div>
+    <div class="balance-item">
+      <span class="balance-label">Network:</span>
+      <span class="balance-value accent">Stellar mainnet</span>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-primary" onclick="startDemo()">&#127918; Live Demo</button>
+    <button class="btn btn-secondary" onclick="showTransactions()">&#128202; On-Chain Transactions</button>
+  </div>
+
+  <!-- ═══ LIVE DEMO ═══ -->
+  <div id="demo-section">
+
+    <!-- Step 1 -->
+    <div id="step1" class="step">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Discover the API</div>
+        <span class="role-tag role-agent">Agent side</span>
+        <span class="badge badge-live">LIVE</span>
+      </div>
+      <p class="step-desc">
+        <strong>The AI agent's first move:</strong> call <code>/api/catalog</code>
+        to discover what endpoints are available, how much they cost, and
+        where to send the payment (the operator's Stellar treasury address).
+      </p>
+      <button class="btn btn-sm btn-primary" onclick="runStep1()">GET /api/catalog</button>
+      <div id="step1-result" class="code-block" style="margin-top:12px; display:none;"></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="step">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Call without paying</div>
+        <span class="role-tag role-agent">Agent side</span>
+        <span class="badge badge-402">402</span>
+      </div>
+      <p class="step-desc">
+        <strong>The agent tries to call the endpoint without a payment header.</strong>
+        The SaaS owner's backend returns <strong>HTTP 402 Payment Required</strong> with
+        all the info the agent needs to construct the payment: USDC contract address,
+        amount in stroops, treasury address, and <code>areFeesSponsored: true</code>.
+      </p>
+      <div class="hint">
+        &#128161; <strong>Type any topic you want</strong> — a brand, a technology,
+        a trend, an event. The backend will scrape real Instagram posts about it.
+      </div>
+      <div class="input-row">
+        <input type="text" id="topic-input" value="stellar blockchain" placeholder="Type anything: tesla, bitcoin, remote work, ai agents...">
+        <button class="btn btn-sm btn-primary" onclick="runStep2()">POST /api/x402/sentiment</button>
+      </div>
+      <div id="step2-result" class="code-block" style="display:none;"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="step">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">See the real response (Apify + OpenAI)</div>
+        <span class="role-tag role-saas">SaaS server</span>
+        <span class="badge badge-live">LIVE</span>
+      </div>
+      <p class="step-desc">
+        <strong>This runs on the SaaS owner's production server</strong> — the
+        same handler that agents pay $0.10 USDC to access. Apify scrapes ~15
+        real Instagram posts about your topic, OpenAI analyzes the sentiment.
+        <br><br>
+        In this demo we're calling the handler directly on the server (no
+        payment required). In production, the agent's MCP client would sign
+        an x402 payment with its Stellar wallet, the OpenZeppelin facilitator
+        would settle the USDC on-chain, and only then the handler runs.
+      </p>
+      <div class="hint">
+        &#128161; <strong>Try any topic</strong> — this is a REAL call to Apify + OpenAI.
+        Takes ~15-20 seconds. The operator absorbs the API cost for this demo.
+      </div>
+      <div class="input-row">
+        <input type="text" id="demo-topic" value="stellar blockchain" placeholder="Type anything...">
+        <button class="btn btn-sm btn-primary" id="demo-btn" onclick="runStep3()">Run real analysis</button>
+      </div>
+      <div id="step3-result" class="code-block" style="display:none;"></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step4" class="step">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">See the money on-chain</div>
+        <span class="badge badge-live">LIVE</span>
+      </div>
+      <p class="step-desc">
+        Latest USDC movements on the operator's treasury, loaded live from
+        Stellar Horizon. The demo endpoint above runs without payment so
+        you can try it freely — these are from real agent x402 settlements.
+      </p>
+      <div id="step4-effects" class="code-block" style="font-size:13px; line-height:2.2;">
+        <span class="loading">Loading from Horizon...</span>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://stellar.expert/explorer/public/account/GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5" target="_blank" class="btn btn-sm btn-primary">
+          &#128188; Operator treasury &#8599;
+        </a>
+        <a href="https://stellar.expert/explorer/public/account/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank" class="btn btn-sm btn-secondary">
+          &#129302; Agent wallet &#8599;
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ TRANSACTIONS ═══ -->
+  <div id="tx-section" style="display:none;">
+    <div class="section-title">On-Chain Proofs (Stellar Mainnet)</div>
+    <p class="step-desc" style="margin-bottom:16px;">All transactions are real, on Stellar mainnet, verifiable by anyone.</p>
+    <table class="tx-table">
+      <thead><tr><th>Operation</th><th>Tx Hash</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td>First x402 settlement</td><td style="font-family:monospace;font-size:11px;">af4d17dd...</td><td><a href="https://stellar.expert/explorer/public/tx/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a" target="_blank">explorer &#8599;</a></td></tr>
+        <tr><td>Agent wallet sponsored</td><td style="font-family:monospace;font-size:11px;">a1b1117d...</td><td><a href="https://stellar.expert/explorer/public/tx/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f" target="_blank">explorer &#8599;</a></td></tr>
+        <tr><td>Treasury USDC trustline</td><td style="font-family:monospace;font-size:11px;">bc4a6cff...</td><td><a href="https://stellar.expert/explorer/public/tx/bc4a6cff448e00c106f9bb4e328acce8c1caaac749883bf83d94cf671624a036" target="_blank">explorer &#8599;</a></td></tr>
+        <tr><td>Soroban contract deploy</td><td style="font-family:monospace;font-size:11px;">c953fd69...</td><td><a href="https://stellar.expert/explorer/public/tx/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0" target="_blank">explorer &#8599;</a></td></tr>
+        <tr><td>Soroban set_cap event</td><td style="font-family:monospace;font-size:11px;">b563aaff...</td><td><a href="https://stellar.expert/explorer/public/tx/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308" target="_blank">explorer &#8599;</a></td></tr>
+        <tr><td>Soroban try_spend event</td><td style="font-family:monospace;font-size:11px;">8ebd6470...</td><td><a href="https://stellar.expert/explorer/public/tx/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945" target="_blank">explorer &#8599;</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <a href="https://github.com/ffarinas/x402-mcp-stellar-template">GitHub Repo</a> &middot;
+    MIT Licensed &middot;
+    Built for <a href="https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp">Stellar Hacks: Agents</a>
+  </div>
+
+</div>
+
+<script>
+const TREASURY = 'GAVHN4KJJY7XQCUR3TF3ZPCKJTDEDB5OZXTDCFIWJWLPRP4LMMQ75TX5';
+const AGENT = 'GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT';
+
+// Load USDC balances from Horizon on page load
+async function loadUSDC(address, elementId) {
+  try {
+    const resp = await fetch('https://horizon.stellar.org/accounts/' + address);
+    const data = await resp.json();
+    let usdc = '0.00';
+    for (const b of (data.balances || [])) {
+      if (b.asset_code === 'USDC') { usdc = parseFloat(b.balance).toFixed(2); break; }
+    }
+    document.getElementById(elementId).textContent = usdc;
+  } catch (e) {
+    document.getElementById(elementId).textContent = '(unavailable)';
+  }
+}
+loadUSDC(TREASURY, 'bal-treasury');
+loadUSDC(AGENT, 'bal-agent');
+
+function startDemo() {
+  document.getElementById('tx-section').style.display = 'none';
+  document.getElementById('step1').classList.add('visible');
+  document.getElementById('step1').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showTransactions() {
+  document.getElementById('tx-section').style.display = 'block';
+  document.getElementById('tx-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function runStep1() {
+  const el = document.getElementById('step1-result');
+  el.style.display = 'block';
+  el.innerHTML = '<span class="loading">Calling /api/catalog...</span>';
+  try {
+    const resp = await fetch('/api/catalog');
+    const data = await resp.json();
+    el.innerHTML = syntaxHighlight(JSON.stringify(data, null, 2));
+    document.getElementById('step2').classList.add('visible');
+  } catch (e) {
+    el.innerHTML = '<span class="err">Error: ' + e.message + '</span>';
+  }
+}
+
+async function runStep2() {
+  const topic = document.getElementById('topic-input').value || 'stellar blockchain';
+  const el = document.getElementById('step2-result');
+  el.style.display = 'block';
+  el.innerHTML = '<span class="loading">POST /api/x402/sentiment (no X-PAYMENT header)...</span>';
+  try {
+    const resp = await fetch('/api/x402/sentiment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic })
+    });
+    const data = await resp.json();
+    el.innerHTML = '<span class="err">HTTP ' + resp.status + ' Payment Required</span>\n\n' +
+      syntaxHighlight(JSON.stringify(data, null, 2));
+    document.getElementById('step3').classList.add('visible');
+    document.getElementById('demo-topic').value = topic;
+  } catch (e) {
+    el.innerHTML = '<span class="err">Error: ' + e.message + '</span>';
+  }
+}
+
+async function loadRecentEffects() {
+  const el = document.getElementById('step4-effects');
+  try {
+    const resp = await fetch('https://horizon.stellar.org/accounts/' + TREASURY + '/effects?order=desc&limit=10');
+    const data = await resp.json();
+    const records = (data._embedded?.records || []).filter(r =>
+      r.type === 'account_credited' || r.type === 'account_debited'
+    );
+    if (records.length === 0) {
+      el.innerHTML = '<span class="dim">No USDC movements found yet.</span>';
+      return;
+    }
+    let html = '';
+    for (const r of records) {
+      const date = new Date(r.created_at).toLocaleString();
+      const asset = r.asset_code || 'XLM';
+      const amount = parseFloat(r.amount).toFixed(2);
+      const isCredit = r.type === 'account_credited';
+      const label = isCredit
+        ? '<span class="str">+ received</span>'
+        : '<span class="err">- sent</span>';
+      html += '<div>' + date + ' · ' + label + ' <span class="num">' + amount + '</span> ' + asset + '</div>';
+    }
+    el.innerHTML = html;
+  } catch (e) {
+    el.innerHTML = '<span class="err">Could not load from Horizon: ' + e.message + '</span>';
+  }
+}
+
+async function runStep3() {
+  const topic = document.getElementById('demo-topic').value || 'stellar blockchain';
+  const el = document.getElementById('step3-result');
+  const btn = document.getElementById('demo-btn');
+
+  el.style.display = 'block';
+  el.innerHTML = '<span class="loading">Calling Apify + OpenAI... ~15-20 seconds...</span>';
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+
+  try {
+    const resp = await fetch('/api/demo/sentiment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic })
+    });
+    const data = await resp.json();
+    el.innerHTML = syntaxHighlight(JSON.stringify(data, null, 2));
+    document.getElementById('step4').classList.add('visible');
+    loadRecentEffects();
+  } catch (e) {
+    el.innerHTML = '<span class="err">Error: ' + e.message + '</span>';
+  }
+  btn.disabled = false;
+  btn.textContent = 'Run real analysis';
+}
+
+function syntaxHighlight(json) {
+  return json
+    .replace(/("(?:\\u[\da-fA-F]{4}|\\[^u]|[^\\"])*")\s*:/g, '<span class="key">$1</span>:')
+    .replace(/:\s*("(?:\\u[\da-fA-F]{4}|\\[^u]|[^\\"])*")/g, ': <span class="str">$1</span>')
+    .replace(/:\s*(\d+\.?\d*)/g, ': <span class="num">$1</span>')
+    .replace(/:\s*(true|false|null)/g, ': <span class="num">$1</span>');
+}
+</script>
+</body>
+</html>
