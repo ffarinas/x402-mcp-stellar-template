@@ -343,6 +343,105 @@
       </div>
     </div>
 
+    <!-- Step 5: Smart contract attestation (visible by default for judges) -->
+    <div id="step5" class="step visible">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">On-chain spending cap (Soroban smart contract)</div>
+        <span class="role-tag role-both">Both sides</span>
+        <span class="badge badge-live">LIVE</span>
+      </div>
+      <p class="step-desc">
+        Every paid call is also registered on a <strong>Soroban smart contract</strong> that enforces
+        per-agent daily spending caps. This pushes the safety rail from off-chain
+        (easy to bypass) to <strong style="color:var(--good)">on-chain, trustless, auditable</strong>. If the agent
+        exceeds its daily cap, <code>try_spend</code> reverts BEFORE any USDC leaves the wallet.
+      </p>
+
+      <!-- Contract card -->
+      <div class="receipt" style="margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">
+              Deployed contract (Stellar mainnet)
+            </div>
+            <div style="font-size:15px; font-weight:700; color:var(--accent);">
+              AgentBudgetContract
+            </div>
+            <div style="font-size:11px; color:var(--dim); margin-top:4px;">
+              Registry of daily spending caps &middot; written in Rust, compiled to WASM
+            </div>
+          </div>
+          <a href="https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0" target="_blank" class="btn btn-sm btn-primary" style="white-space:nowrap;">
+            View deployment &nearr;
+          </a>
+        </div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(0,212,255,0.2); font-family:monospace; font-size:11px; color:var(--dim); word-break:break-all;">
+          CCLM7COOL4SMIUXGL3S6MRK65PIV2SOWDIUBXDEZSFSEFSCB3ZGVJSZJ
+        </div>
+      </div>
+
+      <!-- Registered operations -->
+      <div style="margin-top:14px; font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+        Registered on-chain operations
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+        <!-- set_cap -->
+        <div style="background:#060a14; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-family:monospace; font-size:13px; font-weight:700; color:var(--accent);">
+                set_cap(operator, agent, 3.00 USDC)
+              </div>
+              <div style="font-size:12px; color:var(--dim); margin-top:4px;">
+                Operator set the agent's daily spending cap to 3.00 USDC.
+                Emitted event: <code style="color:var(--good)">cap_set</code>
+              </div>
+            </div>
+            <a href="https://stellarchain.io/transactions/b563aaffa791f8f85aa6e8a65be48c6b7bf5632d3b664e2274f65aba3631f308" target="_blank" class="btn btn-sm btn-secondary" style="white-space:nowrap;">
+              Tx on StellarChain &nearr;
+            </a>
+          </div>
+        </div>
+        <!-- try_spend -->
+        <div style="background:#060a14; border:1px solid var(--border); border-left:3px solid var(--good); border-radius:8px; padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-family:monospace; font-size:13px; font-weight:700; color:var(--good);">
+                try_spend(operator, agent, 0.10 USDC) &rarr; Ok(remaining)
+              </div>
+              <div style="font-size:12px; color:var(--dim); margin-top:4px;">
+                Contract checked the daily cap, incremented the running total,
+                and approved the spend. Emitted event: <code style="color:var(--good)">paid_call</code>
+                (amount, new_total, day_start)
+              </div>
+            </div>
+            <a href="https://stellarchain.io/transactions/8ebd6470f4c61d46d372ac5cb0fefc6b2f0106c6e59cc8316a70a310e5148945" target="_blank" class="btn btn-sm btn-secondary" style="white-space:nowrap;">
+              Tx on StellarChain &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- The why -->
+      <div style="margin-top:14px; background:#060a14; border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:12px; color:var(--dim);">
+        <strong style="color:var(--text);">Why this matters:</strong>
+        Without the contract, a compromised operator could silently drain the agent wallet up to the
+        USDC trustline limit. With <code style="color:var(--accent)">try_spend</code> as an on-chain gate,
+        every payment is <strong style="color:var(--good)">pre-checked against a tamper-proof cap</strong>
+        and every approved spend emits an event — a full audit trail any third party can verify.
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="https://stellarchain.io/transactions/c953fd69873e200c9365d5b918f1c2bcb598a04a19286ac281f041f3dff105c0" target="_blank" class="btn btn-sm btn-secondary">
+          &#128295; Deployment tx &#8599;
+        </a>
+        <a href="https://github.com/ffarinas/x402-mcp-stellar-template/blob/main/contracts/spending_limits/contracts/agent_budget/src/lib.rs" target="_blank" class="btn btn-sm btn-secondary">
+          &#128187; Contract source &#8599;
+        </a>
+      </div>
+    </div>
+
   </div>
 
   <div class="footer">
@@ -351,7 +450,7 @@
     <a href="https://stellarchain.io/address/GDJPWWVPSDULYR5LH2IKUJYC2EFTEX2EUERZYLRA23YSHIUC5YFZD5GT" target="_blank">Agent</a> &middot;
     <a href="#" onclick="document.getElementById('onchain-proofs').style.display=document.getElementById('onchain-proofs').style.display==='none'?'block':'none'; return false;">On-chain proofs</a> &middot;
     Built for <a href="https://dorahacks.io/hackathon/stellar-agents-x402-stripe-mpp">Stellar Hacks</a> &middot;
-    <span id="page-version" style="opacity:0.5">v3.1</span>
+    <span id="page-version" style="opacity:0.5">v3.2</span>
     <div id="onchain-proofs" style="display:none; text-align:left; margin-top:12px; font-size:11px; line-height:2;">
       <a href="https://stellarchain.io/transactions/af4d17dd8a5c33004365ae4d5c66c82d25cadbabe6af5a63c2450c0fd64fe58a" target="_blank">x402 settlement</a> &middot;
       <a href="https://stellarchain.io/transactions/a1b1117d606ad58ab54eee58229f8fca03fc294b4b68df97991fa8b23fbeae4f" target="_blank">Agent sponsored</a> &middot;
